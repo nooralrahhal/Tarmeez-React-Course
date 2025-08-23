@@ -7,20 +7,9 @@ function App() {
   return (
     <>
       <MyHeader />
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-        }}
-      >
-        <div
-          style={{
-            width: "60%",
-            display: "flex",
-            justifyContent: "center",
-          }}
-        >
-          <div style={{ width: "70%" }}>
+      <div className="flex justify-center">
+        <div className="w-[70%] flex justify-center">
+          <div className="w-[60%]">
             <Posts />
             <Posts />
             <Posts />
@@ -30,7 +19,7 @@ function App() {
             <Posts />
           </div>
 
-          <div style={{ width: "30%", marginTop: "25px" }}>
+          <div className=" w-[30%] mt-6">
             <SideMenu />
           </div>
         </div>

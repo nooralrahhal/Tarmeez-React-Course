@@ -2,7 +2,7 @@ import { NestedButton } from "./NestedButton";
 
 export function SideMenu() {
   return (
-    <div style={{ border: "solid mediumseagreen 5px", textAlign: "center" }}>
+    <div className="border-5 border-teal-800 text-center">
       <NestedButton />
       <NestedButton />
       <NestedButton />
