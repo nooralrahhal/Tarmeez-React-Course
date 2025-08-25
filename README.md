@@ -1,2 +1,1 @@
-This is the solution for list-rendering challenge . It will give me the same UI but by using cleaner code .
-In thus challenge I used the higher order function "map" to render a list of posts and buttons .
+This is a simple challenge from React Documentation .

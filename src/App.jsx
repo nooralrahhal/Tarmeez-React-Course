@@ -1,35 +1,63 @@
+import { useState } from "react";
 import "./index.css";
-import { MyHeader } from "./Components/MyHeader";
-import { Posts } from "./Components/Posts";
-import { SideMenu } from "./Components/SideMenu";
 
 function App() {
-  const posts = [
-    {
-      id: 1,
-      title: "أكاديمية ترميز",
-      content: "أكاديمية مخصصة لتعليم البرمجة بمختلف لغاتها وتقنياتها",
-    },
-    { id: 2, title: "hello world", content: "This is the hello world article" },
-    { id: 3, title: "post 3", content: "This is the body of post 3" },
-  ];
-
-  const myPosts = posts.map((post) => {
-    return <Posts key={post.id} title={post.title} content={post.content} />;
+  const [player, setPlayer] = useState({
+    firstName: "Noor",
+    lastName: "Alrahhal",
+    score: 10,
   });
-  return (
-    <>
-      <MyHeader />
-      <div className="flex justify-center">
-        <div className="w-[70%] flex justify-center">
-          <div className="w-[60%]">{myPosts}</div>
 
-          <div className=" w-[30%] mt-6">
-            <SideMenu />
-          </div>
-        </div>
-      </div>
-    </>
+  function handlePlusClick() {
+    console.log("increased!");
+    setPlayer({
+      ...player,
+      score: player.score + 1,
+    });
+  }
+
+  function handleFirstNameChange(e) {
+    setPlayer({
+      ...player,
+      firstName: e.target.value,
+    });
+  }
+
+  function handleLastNameChange(e) {
+    setPlayer({
+      ...player,
+      lastName: e.target.value,
+    });
+  }
+
+  return (
+    <div className="flex flex-col justify-center items-center m-24">
+      <label className="font-bold text-2xl">
+        Score: <b>{player.score}</b>{" "}
+        <button
+          onClick={handlePlusClick}
+          className="bg-red-400 cursor-pointer rounded-full w-14 h-14 ml-5 hover:bg-red-950 hover:text-white"
+        >
+          +1
+        </button>
+      </label>
+      <label className="font-bold text-2xl">
+        First name:
+        <input
+          value={player.firstName}
+          onChange={handleFirstNameChange}
+          className="border-4 border-red-400 m-5 px-2 py-1 text-red-900"
+        />
+      </label>
+      <label className="font-bold text-2xl">
+        Last name:
+        <input
+          value={player.lastName}
+          onChange={handleLastNameChange}
+          className="border-4 border-red-400 m-5 px-2 py-1 text-red-900"
+        />
+      </label>
+    </div>
   );
 }
 
