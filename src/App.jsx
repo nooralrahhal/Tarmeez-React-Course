@@ -1,63 +1,81 @@
 import { useState } from "react";
 import "./index.css";
 
+const initialProducts = [
+  {
+    id: 0,
+    name: "Baklava",
+    count: 1,
+  },
+  {
+    id: 1,
+    name: "Cheese",
+    count: 5,
+  },
+  {
+    id: 2,
+    name: "Spaghetti",
+    count: 2,
+  },
+];
+
 function App() {
-  const [player, setPlayer] = useState({
-    firstName: "Noor",
-    lastName: "Alrahhal",
-    score: 10,
-  });
+  const [products, setProducts] = useState(initialProducts);
 
-  function handlePlusClick() {
-    console.log("increased!");
-    setPlayer({
-      ...player,
-      score: player.score + 1,
-    });
+  function handleIncreaseClick(productId) {
+    setProducts(
+      products.map((product) => {
+        if (product.id === productId) {
+          return {
+            ...product,
+            count: product.count + 1,
+          };
+        } else {
+          return product;
+        }
+      })
+    );
   }
 
-  function handleFirstNameChange(e) {
-    setPlayer({
-      ...player,
-      firstName: e.target.value,
+  function handleDecreaseClick(productId) {
+    let delProducts = products.map((product) => {
+      if (product.id === productId) {
+        return {
+          ...product,
+          count: product.count - 1,
+        };
+      } else {
+        return product;
+      }
     });
-  }
-
-  function handleLastNameChange(e) {
-    setPlayer({
-      ...player,
-      lastName: e.target.value,
-    });
+    delProducts = delProducts.filter((product) => product.count > 0);
+    setProducts(delProducts);
   }
 
   return (
-    <div className="flex flex-col justify-center items-center m-24">
-      <label className="font-bold text-2xl">
-        Score: <b>{player.score}</b>{" "}
-        <button
-          onClick={handlePlusClick}
-          className="bg-red-400 cursor-pointer rounded-full w-14 h-14 ml-5 hover:bg-red-950 hover:text-white"
-        >
-          +1
-        </button>
-      </label>
-      <label className="font-bold text-2xl">
-        First name:
-        <input
-          value={player.firstName}
-          onChange={handleFirstNameChange}
-          className="border-4 border-red-400 m-5 px-2 py-1 text-red-900"
-        />
-      </label>
-      <label className="font-bold text-2xl">
-        Last name:
-        <input
-          value={player.lastName}
-          onChange={handleLastNameChange}
-          className="border-4 border-red-400 m-5 px-2 py-1 text-red-900"
-        />
-      </label>
-    </div>
+    <ul className="flex flex-col justify-center items-center m-24">
+      {products.map((product) => (
+        <li className="m-5 text-2xl text-teal-600" key={product.id}>
+          {product.name} (<b className="text-teal-900 ">{product.count}</b>)
+          <button
+            className="mx-8 bg-teal-300 w-10 h-10 rounded-full cursor-pointer text-black hover:bg-teal-500 "
+            onClick={() => {
+              handleIncreaseClick(product.id);
+            }}
+          >
+            +
+          </button>
+          <button
+            className="mx-8 bg-red-300 w-10 h-10 rounded-full cursor-pointer text-black hover:bg-red-500 "
+            onClick={() => {
+              handleDecreaseClick(product.id);
+            }}
+          >
+            –
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
