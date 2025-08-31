@@ -1,82 +1,38 @@
 import { useState } from "react";
-import "./index.css";
-
-const initialProducts = [
-  {
-    id: 0,
-    name: "Baklava",
-    count: 1,
-  },
-  {
-    id: 1,
-    name: "Cheese",
-    count: 5,
-  },
-  {
-    id: 2,
-    name: "Spaghetti",
-    count: 2,
-  },
-];
 
 function App() {
-  const [products, setProducts] = useState(initialProducts);
+  const [pending, setPending] = useState(0);
+  const [completed, setCompleted] = useState(0);
 
-  function handleIncreaseClick(productId) {
-    setProducts(
-      products.map((product) => {
-        if (product.id === productId) {
-          return {
-            ...product,
-            count: product.count + 1,
-          };
-        } else {
-          return product;
-        }
-      })
-    );
-  }
-
-  function handleDecreaseClick(productId) {
-    let delProducts = products.map((product) => {
-      if (product.id === productId) {
-        return {
-          ...product,
-          count: product.count - 1,
-        };
-      } else {
-        return product;
-      }
+  async function handleClick() {
+    setPending(pending + 1);
+    await delay(3000);
+    setPending((pending) => {
+      return pending - 1;
     });
-    delProducts = delProducts.filter((product) => product.count > 0);
-    setProducts(delProducts);
+    setCompleted((completed) => {
+      return completed + 1;
+    });
   }
 
   return (
-    <ul className="flex flex-col justify-center items-center m-24">
-      {products.map((product) => (
-        <li className="m-5 text-2xl text-teal-600" key={product.id}>
-          {product.name} (<b className="text-teal-900 ">{product.count}</b>)
-          <button
-            className="mx-8 bg-teal-300 w-10 h-10 rounded-full cursor-pointer text-black hover:bg-teal-500 "
-            onClick={() => {
-              handleIncreaseClick(product.id);
-            }}
-          >
-            +
-          </button>
-          <button
-            className="mx-8 bg-red-300 w-10 h-10 rounded-full cursor-pointer text-black hover:bg-red-500 "
-            onClick={() => {
-              handleDecreaseClick(product.id);
-            }}
-          >
-            –
-          </button>
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-3 justify-center items-center m-20">
+      <h3>Pending: {pending}</h3>
+      <h3>Completed: {completed}</h3>
+      <button
+        onClick={handleClick}
+        className="bg-amber-950 border-2 border-amber-500 px-5 py-2 text-white cursor-pointer"
+      >
+        Buy
+      </button>
+    </div>
   );
+}
+
+function delay(ms) {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 }
 
 export default App;
