@@ -1,38 +1,67 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { places } from "./data.js";
+import { getImageUrl } from "./utils.js";
+import { ImgSizeContext } from "./Contexts/ImgSizeContexts.js";
 
 function App() {
-  const [pending, setPending] = useState(0);
-  const [completed, setCompleted] = useState(0);
-
-  async function handleClick() {
-    setPending(pending + 1);
-    await delay(3000);
-    setPending((pending) => {
-      return pending - 1;
-    });
-    setCompleted((completed) => {
-      return completed + 1;
-    });
-  }
+  const [isLarge, setIsLarge] = useState(false);
+  const imageSize = isLarge ? 150 : 100;
 
   return (
-    <div className="flex flex-col gap-3 justify-center items-center m-20">
-      <h3>Pending: {pending}</h3>
-      <h3>Completed: {completed}</h3>
-      <button
-        onClick={handleClick}
-        className="bg-amber-950 border-2 border-amber-500 px-5 py-2 text-white cursor-pointer"
-      >
-        Buy
-      </button>
-    </div>
+    <>
+      <div className="p-3">
+        <label htmlFor="input">
+          <input
+            id="input"
+            type="checkbox"
+            checked={isLarge}
+            onChange={(e) => {
+              setIsLarge(e.target.checked);
+            }}
+          />
+          Use large images
+        </label>
+        <hr />
+        <ImgSizeContext.Provider value={imageSize}>
+          <List />
+        </ImgSizeContext.Provider>
+      </div>
+    </>
   );
 }
 
-function delay(ms) {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
+function List() {
+  const listItems = places.map((place) => (
+    <li key={place.id}>
+      <Place place={place} />
+    </li>
+  ));
+  return <ul>{listItems}</ul>;
+}
+
+function Place({ place }) {
+  return (
+    <>
+      <PlaceImage place={place} />
+      <p>
+        <b>{place.name}</b>
+        {": " + place.description}
+      </p>
+    </>
+  );
+}
+
+function PlaceImage({ place }) {
+  const imgSizeContext = useContext(ImgSizeContext);
+
+  return (
+    <img
+      src={getImageUrl(place)}
+      alt={place.name}
+      width={imgSizeContext}
+      height={imgSizeContext}
+    />
+  );
 }
 
 export default App;
